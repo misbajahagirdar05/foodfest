@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food fest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            /* background: url(../)no-repeat; */
+            background-color: rgba(223, 204, 179, 0.723);
+            
+        }
+        h2{
+            margin-top: 9px;
+            font-size: 1.8rem;
+        }
+        form{
+            text-align: center;
+            margin-top: 10px;
+            /* border: 2px solid black; */
+        }
+        input{
+         margin: 2px 22px;
+         padding: 8px;
+         border-radius: 5px;
+         font-size: 1.2rem;   
+        }
+        button{
+            margin-top: 100px;
+            color: black;
+            font-weight: bold;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            background-color: rgb(141, 228, 125);
+        }
+        button:hover{
+            background-color: darkgreen;
+            font-size: 1.2rem;
+            color: white;
+            
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/home">home</a></li>
+            <li><a href="/about">about</a></li>
+            <li><a href="/contact">contact</a></li>
+            <li><a href="/details">details</a></li>
+            <li><a href="/signup">signup</a></li>
+        </ul>
+        
+        <h2>signup form</h2>
+   <form id="form">
+    <input type="text" id="username" placeholder="username"><br><br>
+
+    <input type="text" id="email" placeholder="email"><br><br>
+
+    <input type="password" id="password" placeholder="password">
+
+    <p id="error" style="color: red;"></p>
+
+    <p id="success" style="color: green;"></p>
+    
+    <button type="submit">register</button>
+   </form>
+    </nav>
+    
+    <footer>
+        <div id="footer">misbajahagirdar05@gmail.com| reserved all rights 
+        </div>
+    </footer>
+
+   <script>
+       const form = document.getElementById('form');
+       const error = document.getElementById('error');
+       const success = document.getElementById('success');
+
+       form.addEventListener('submit', function(e) {
+           e.preventDefault();
+           const username = document.getElementById('username').value;
+           const email = document.getElementById('email').value;
+           const password = document.getElementById('password').value;
+
+           error.textContent = '';
+           success.textContent = '';
+
+           if (!username || !email || !password) {
+               error.textContent = 'All fields are required.';
+               return;
+           }
+
+           if (!email.includes('@')) {
+               error.textContent = 'Please enter a valid email.';
+               return;
+           }
+
+           success.textContent = 'Registration successful!';
+       });
+   </script>
+</body>
+</html>
